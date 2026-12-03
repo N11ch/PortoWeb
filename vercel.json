@@ -1,0 +1,52 @@
+{
+  "redirects": [
+    {
+      "source": "/cv",
+      "missing": [
+        {
+          "type": "host",
+          "value": "cv.nicholaskenji.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cv/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "cv.nicholaskenji.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "cv.nicholaskenji.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/cv/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

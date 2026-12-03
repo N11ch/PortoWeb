@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -7,8 +7,10 @@ import Projects from './components/Projects';
 import ProjectModal from './components/ProjectModal';
 import Contact from './components/Contact';
 import TerminalModal from './components/TerminalModal';
+import CvModal from './components/CvModal';
 import InteractiveBackground from './components/InteractiveBackground';
 import { palettes } from './data/palettes';
+import { isCvSubdomain } from './utils/cvHost';
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -16,6 +18,15 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedSkillFilter, setSelectedSkillFilter] = useState(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isCvDomain] = useState(() => isCvSubdomain());
+  const [isCvOpen, setIsCvOpen] = useState(() => isCvSubdomain());
+
+  useEffect(() => {
+    document.title =
+      isCvDomain && isCvOpen
+        ? 'Nicholas Kenji | Curriculum Vitae'
+        : 'Nicholas Kenji | Aspiring Software Engineer';
+  }, [isCvDomain, isCvOpen]);
 
   const currentPalette = palettes[activePaletteId] || palettes.terracotta;
 
@@ -85,6 +96,30 @@ function App() {
         isOpen={isTerminalOpen}
         onClose={() => setIsTerminalOpen(false)}
       />
+
+      {/* Dedicated CV Subdomain Overlay (only available on cv.nicholaskenji.com) */}
+      {isCvDomain && (
+        <>
+          <CvModal
+            isOpen={isCvOpen}
+            onClose={() => setIsCvOpen(false)}
+            isDarkMode={isDarkMode}
+            currentPalette={currentPalette}
+          />
+
+          {!isCvOpen && (
+            <button
+              type="button"
+              onClick={() => setIsCvOpen(true)}
+              style={{ backgroundColor: currentPalette.primary }}
+              className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl border-3 border-[#2b2d42] font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-[5px_5px_0px_#2b2d42] transition-transform hover:-translate-y-1 cursor-pointer"
+            >
+              <span>📄</span>
+              <span>View CV</span>
+            </button>
+          )}
+        </>
+      )}
 
     </div>
   );
