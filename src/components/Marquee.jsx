@@ -9,7 +9,7 @@ export default function Marquee({ isDarkMode }) {
     "CLEAN & STRUCTURED CODE",
     "NEUMORPHIC BRUTALISM",
     "SECONDARY INTEREST: MOBILE DEV",
-    "REACT, NEXT.JS & NESTJS"
+    "REACT, TYPESCRIPT & NESTJS"
   ];
 
   return (

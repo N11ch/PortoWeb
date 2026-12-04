@@ -109,7 +109,6 @@ export const projectsData = [
 export const skillsData = [
   // Frontend & Web (Primary)
   { category: "Frontend", name: "React", level: "Web UI" },
-  { category: "Frontend", name: "Next.js", level: "Full-Stack Web" },
   { category: "Frontend", name: "TypeScript", level: "Typed JS" },
   { category: "Frontend", name: "Tailwind CSS", level: "Styling" },
   { category: "Frontend", name: "HTML & CSS", level: "Web Core" },
@@ -127,5 +126,8 @@ export const skillsData = [
   { category: "Mobile", name: "Kotlin", level: "Secondary • Android" },
 
   // Programming Languages
-  { category: "Languages", name: "C", level: "Core Fundamentals" }
+  { category: "Languages", name: "C", level: "Core Fundamentals" },
+
+  // AI & Developer Tools
+  { category: "AI & Tools", name: "Antigravity CLI", level: "AI Dev Workflow" }
 ];

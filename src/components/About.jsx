@@ -4,7 +4,7 @@ import ScrollReveal from './ScrollReveal';
 import profilePic from '../assets/PP_Kacamata.jpg';
 
 export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }) {
-  const categories = ["All", "Frontend", "Backend & Database", "Mobile", "Languages"];
+  const categories = ["All", "Frontend", "Backend & Database", "Mobile", "Languages", "AI & Tools"];
   const [activeCategory, setActiveCategory] = React.useState("All");
 
   const filteredSkills = activeCategory === "All" 
@@ -69,13 +69,13 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                 isDarkMode ? 'text-slate-300' : 'text-[#3d405b]'
               }`}>
                 <p>
-                  Hello! I am Nicholas Kenji, a Computer Science student primarily focused on Full-Stack Web &amp; Software Engineering. I enjoy architecting modern web applications end-to-end using React, Next.js, TypeScript, Tailwind CSS, and backend frameworks like Node.js/Express and NestJS, alongside a secondary interest in cross-platform mobile development (Flutter &amp; Kotlin).
+                  Hello! I am Nicholas Kenji, a Computer Science student primarily focused on Full-Stack Web &amp; Software Engineering. I enjoy architecting modern web applications end-to-end using React, TypeScript, Tailwind CSS, and backend frameworks like Node.js/Express and NestJS, alongside a secondary interest in cross-platform mobile development (Flutter &amp; Kotlin).
                 </p>
                 <p>
                   At my core, my ambition is to grow into a versatile Software Engineer. I focus on developing strong computer science fundamentals, writing clean and maintainable code, and understanding end-to-end software architecture.
                 </p>
                 <p>
-                  Whether collaborating on full-stack web platforms or building mobile companion apps as a secondary exploration, I strive to deliver functional UI/UX design, reliable backend logic, and well-structured codebases.
+                  Whether collaborating on full-stack web platforms or building mobile companion apps as a secondary exploration, I strive to deliver functional UI/UX design, reliable backend logic, and well-structured codebases—while leveraging modern AI developer tools like Antigravity CLI to streamline debugging, iteration, and engineering workflows.
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                     Full-Stack &amp; Mobile Contributor
                   </h4>
                   <p className={`text-sm ${isDarkMode ? 'text-slate-400' : 'text-[#3d405b]'}`}>
-                    Built full-stack web applications and REST APIs using React, Next.js, TypeScript, and NestJS, along with cross-platform mobile clients in Flutter &amp; Kotlin.
+                    Built full-stack web applications and REST APIs using React, TypeScript, and NestJS, along with cross-platform mobile clients in Flutter &amp; Kotlin.
                   </p>
                 </div>
 

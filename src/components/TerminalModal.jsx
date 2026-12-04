@@ -35,7 +35,7 @@ export default function TerminalModal({ isOpen, onClose }) {
       case 'about':
         newHistory.push({
           type: 'output',
-          text: 'Nicholas Kenji - Computer Science Student & Aspiring Software Engineer\nPrimary Focus: Full-Stack Web Development (React, Next.js, TypeScript, NestJS, Node.js)\nSecondary Interest: Mobile Development (Flutter, Kotlin)\nTech Stack: React, Next.js, TypeScript, Tailwind CSS, NestJS, Express, PostgreSQL, MySQL, Flutter, Kotlin, C.'
+          text: 'Nicholas Kenji - Computer Science Student & Aspiring Software Engineer\nPrimary Focus: Full-Stack Web Development (React, TypeScript, NestJS, Node.js)\nSecondary Interest: Mobile Development (Flutter, Kotlin)\nAI & Dev Tools: Antigravity CLI\nTech Stack: React, TypeScript, Tailwind CSS, NestJS, Express, PostgreSQL, MySQL, Flutter, Kotlin, C.'
         });
         break;
 

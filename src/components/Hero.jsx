@@ -18,22 +18,17 @@ export default function Hero({ isDarkMode }) {
         {/* Left Column: Headline & Intro */}
         <div className="lg:col-span-7 space-y-6 text-left relative">
           
-          {/* Top Stamp & Tagline Badge */}
+          {/* Top Tagline Badge */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-3 font-mono text-xs font-bold uppercase tracking-wider bg-[#e07a5f] text-white border-[#2b2d42] shadow-[4px_4px_0px_#2b2d42]">
               Aspiring Software Engineer &bull; CS Student
-            </div>
-            
-            {/* Retro Stamp Sticker */}
-            <div className="px-3 py-1 rounded-md border-2 font-mono text-[10px] font-black uppercase rotate-[-3deg] bg-[#f2cc8f] text-[#2b2d42] border-[#2b2d42] shadow-[2px_2px_0px_#2b2d42]">
-              VERIFIED 2026
             </div>
           </div>
 
           {/* Main Headline with React Bits ElasticMesh */}
           <div className="w-full h-[200px] sm:h-[250px] lg:h-[280px] -my-2">
             <ElasticMesh
-              text={"Building\nFull-Stack &\nMobile Products."}
+              text={"Hi there,\nI'm\nNicholas Kenji"}
               fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
               fontWeight={900}
               color="#e07a5f"
@@ -55,7 +50,7 @@ export default function Hero({ isDarkMode }) {
           <p className={`text-base sm:text-lg font-medium max-w-2xl leading-relaxed ${
             isDarkMode ? 'text-slate-300' : 'text-[#3d405b]'
           }`}>
-            Computer Science student focused on full-stack web applications (React, Next.js, TypeScript, Node.js, NestJS), with a secondary interest in mobile development (Flutter, Kotlin), aspiring to build a career as a Software Engineer.
+            Computer Science student at BINUS University passionate about software engineering, full-stack web systems, and mobile development.
           </p>
 
           {/* Action CTAs */}
