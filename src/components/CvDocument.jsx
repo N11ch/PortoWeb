@@ -6,12 +6,13 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
 
   if (version === 'creative') {
     return (
-      <article className="w-full max-w-[820px] mx-auto bg-[#fffdf9] text-[#2b2d42] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)] border-2 border-[#2b2d42] font-sans">
-        <div className="flex flex-col md:flex-row min-h-[1080px]">
-          {/* LEFT SIDEBAR */}
-          <aside className="w-full md:w-[33%] bg-[#2b2d42] text-[#f4f1de] p-6 sm:p-7 flex flex-col gap-6 md:border-r-3 md:border-[#1a1c23]">
-            {/* Profile Photo */}
-            <div className="w-36 h-40 sm:w-40 sm:h-44 mx-auto rounded-xl overflow-hidden border-3 border-[#e07a5f] shadow-[5px_5px_0px_#1a1c23] bg-[#f8f4ee] shrink-0">
+      <article className="w-full max-w-[820px] mx-auto bg-white text-[#1f2430] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] border border-[#e5dfd5] font-sans">
+        <div className="h-1.5 w-full bg-[#c85a3f]" />
+        <div className="flex flex-col md:flex-row min-h-[1060px]">
+          {/* LEFT SIDEBAR — Soft Warm Editorial Tone */}
+          <aside className="w-full md:w-[32%] bg-[#f5f1ea] text-[#2a2f3a] p-6 sm:p-8 flex flex-col gap-7 md:border-r md:border-[#e6dfd5]">
+            {/* Natural Portrait */}
+            <div className="w-36 h-42 sm:w-40 sm:h-46 mx-auto rounded-lg overflow-hidden ring-1 ring-[#d8cfc2] bg-white shrink-0">
               <img
                 src={profilePic}
                 alt={cvContact.fullName}
@@ -21,62 +22,62 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
 
             {/* Contact */}
             <div>
-              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f2cc8f] pb-1.5 mb-3 border-b border-[#f2cc8f]/35">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c85a3f] pb-2 mb-3 border-b border-[#dfd7ca]">
                 {data.sections.contact}
               </h2>
-              <ul className="space-y-2.5 text-xs">
+              <ul className="space-y-2.5 text-xs leading-snug">
                 <li>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#81b29a] font-bold">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#787d8a] font-semibold">
                     {data.contactLabels.phone}
                   </span>
-                  <span className="text-[#f8f4ee]">{cvContact.phone}</span>
+                  <span className="text-[#1f2430] font-medium">{cvContact.phone}</span>
                 </li>
                 <li>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#81b29a] font-bold">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#787d8a] font-semibold">
                     {data.contactLabels.email}
                   </span>
                   <a
                     href={`mailto:${cvContact.email}`}
-                    className="text-[#f8f4ee] hover:text-[#f2cc8f] underline-offset-2 hover:underline break-all"
+                    className="text-[#1f2430] font-medium hover:text-[#c85a3f] underline-offset-2 hover:underline break-all"
                   >
                     {cvContact.email}
                   </a>
                 </li>
                 <li>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#81b29a] font-bold">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#787d8a] font-semibold">
                     {data.contactLabels.portfolio}
                   </span>
                   <a
                     href={cvContact.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#f8f4ee] hover:text-[#f2cc8f] underline-offset-2 hover:underline"
+                    className="text-[#1f2430] font-medium hover:text-[#c85a3f] underline-offset-2 hover:underline"
                   >
                     {cvContact.website}
                   </a>
                 </li>
                 <li>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#81b29a] font-bold">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#787d8a] font-semibold">
                     {data.contactLabels.github}
                   </span>
                   <a
                     href={cvContact.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#f8f4ee] hover:text-[#f2cc8f] underline-offset-2 hover:underline"
+                    className="text-[#1f2430] font-medium hover:text-[#c85a3f] underline-offset-2 hover:underline"
                   >
                     {cvContact.githubLabel}
                   </a>
                 </li>
                 <li>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#81b29a] font-bold">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#787d8a] font-semibold">
                     {data.contactLabels.linkedin}
                   </span>
                   <a
                     href={cvContact.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#f8f4ee] hover:text-[#f2cc8f] underline-offset-2 hover:underline"
+                    className="text-[#1f2430] font-medium hover:text-[#c85a3f] underline-offset-2 hover:underline"
                   >
                     {cvContact.linkedinLabel}
                   </a>
@@ -86,19 +87,19 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
 
             {/* Education */}
             <div>
-              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f2cc8f] pb-1.5 mb-3 border-b border-[#f2cc8f]/35">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c85a3f] pb-2 mb-3 border-b border-[#dfd7ca]">
                 {data.sections.education}
               </h2>
-              <div className="space-y-3.5">
+              <div className="space-y-4">
                 {data.education.map((edu) => (
                   <div key={edu.schoolShort}>
-                    <span className="inline-block font-mono text-[10px] font-bold text-[#2b2d42] bg-[#f2cc8f] px-2 py-0.5 rounded mb-1">
+                    <div className="text-[10.5px] font-semibold text-[#787d8a] mb-0.5">
                       {edu.periodShort}
-                    </span>
-                    <div className="text-xs font-bold text-white leading-snug">
+                    </div>
+                    <div className="text-xs font-bold text-[#1f2430] leading-snug">
                       {edu.schoolShort}
                     </div>
-                    <div className="text-[11px] text-[#d6d9e4] leading-snug mt-0.5">
+                    <div className="text-[11.5px] text-[#4c5261] leading-snug mt-0.5">
                       {edu.degreeLines.map((line) => (
                         <div key={line}>{line}</div>
                       ))}
@@ -108,99 +109,78 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
               </div>
             </div>
 
-            {/* Skills */}
+            {/* Skills — Natural Typographic List (No Pill Boxes) */}
             <div>
-              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f2cc8f] pb-1.5 mb-3 border-b border-[#f2cc8f]/35">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c85a3f] pb-2 mb-3 border-b border-[#dfd7ca]">
                 {data.sections.skillsShort}
               </h2>
               <div className="space-y-3">
                 {data.skillGroups.map((group) => (
                   <div key={group.shortCategory}>
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#81b29a] mb-1.5">
+                    <div className="text-[11px] font-bold text-[#1f2430] mb-0.5">
                       {group.shortCategory}
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.pills.map((pill) => (
-                        <span
-                          key={pill}
-                          className="text-[10.5px] font-semibold text-[#f8f4ee] bg-[#3a3e54] border border-[#525773] rounded px-2 py-0.5"
-                        >
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-[11.5px] leading-relaxed text-[#4c5261]">
+                      {group.pills.join(' · ')}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
           </aside>
 
-          {/* RIGHT MAIN COLUMN */}
-          <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between bg-[#fffdf9]">
+          {/* RIGHT MAIN COLUMN — Clean Editorial Typography */}
+          <div className="flex-1 p-6 sm:p-9 flex flex-col justify-between bg-white">
             <div>
-              {/* Hero Banner */}
-              <header className="bg-[#f8f4ee] border-2 border-[#2b2d42] rounded-xl p-4 sm:p-5 shadow-[5px_5px_0px_#2b2d42] mb-6">
-                <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider bg-[#e07a5f] text-white px-2.5 py-0.5 rounded border border-[#2b2d42] mb-2">
-                  {data.creativeRoleTag}
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#2b2d42] leading-tight">
+              {/* Header */}
+              <header className="pb-5 mb-6 border-b border-[#e6dfd5]">
+                <h1 className="text-3xl sm:text-[32px] font-extrabold tracking-tight text-[#1f2430] leading-tight">
                   {cvContact.fullName}
                 </h1>
-                <p className="text-xs sm:text-[13px] font-semibold text-[#555975] mt-1">
+                <p className="text-sm font-semibold text-[#c85a3f] mt-1">
+                  {data.creativeRoleTag}
+                </p>
+                <p className="text-xs text-[#646a78] mt-1">
                   {data.creativeSub}
                 </p>
               </header>
 
               {/* Summary */}
-              <section className="mb-6">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#81b29a] border border-[#2b2d42] shrink-0" />
-                  <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#2b2d42]">
-                    {data.sections.summary}
-                  </h2>
-                  <span className="flex-1 h-[1.5px] bg-[#e2dacd]" />
-                </div>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#3d405b] text-justify bg-white border-l-4 border-[#81b29a] px-3.5 py-2.5 rounded-r-lg">
+              <section className="mb-7">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c85a3f] mb-2.5">
+                  {data.sections.summary}
+                </h2>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-[#383e4c] text-justify">
                   {data.creativeSummary}
                 </p>
               </section>
 
-              {/* Featured Projects */}
+              {/* Featured Projects — Clean Hairline Dividers, No Boxed Cards */}
               <section>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#e07a5f] border border-[#2b2d42] shrink-0" />
-                  <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#2b2d42]">
-                    {data.sections.featuredProjects}
-                  </h2>
-                  <span className="flex-1 h-[1.5px] bg-[#e2dacd]" />
-                </div>
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c85a3f] pb-2 mb-4 border-b border-[#e6dfd5]">
+                  {data.sections.featuredProjects}
+                </h2>
 
-                <div className="space-y-4">
-                  {data.projects.map((proj) => (
+                <div className="divide-y divide-[#ece6dd]">
+                  {data.projects.map((proj, idx) => (
                     <div
                       key={proj.title}
-                      className="bg-white border-2 border-[#2b2d42] rounded-xl p-4 shadow-[4px_4px_0px_#2b2d42]"
+                      className={idx === 0 ? 'pb-5' : 'py-5 last:pb-0'}
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
-                        <h3 className="text-sm font-extrabold text-[#2b2d42] leading-snug">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-0.5">
+                        <h3 className="text-sm font-bold text-[#1f2430] leading-snug">
                           {proj.creativeTitle}
                         </h3>
-                        <span
-                          className={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded border border-[#2b2d42] shrink-0 ${
-                            proj.badgeType === 'team'
-                              ? 'bg-[#81b29a] text-white'
-                              : 'bg-[#f2cc8f] text-[#2b2d42]'
-                          }`}
-                        >
+                        <span className="text-[11px] font-medium text-[#787d8a] shrink-0">
                           {proj.badge}
                         </span>
                       </div>
 
-                      <div className="text-xs font-bold text-[#e07a5f] mb-2">
+                      <div className="text-xs font-semibold text-[#c85a3f] mb-2">
                         {proj.creativeRole}
                       </div>
 
-                      <ul className="list-disc pl-4 space-y-1.5 text-xs leading-relaxed text-[#3d405b] mb-3">
+                      <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-[12.5px] leading-relaxed text-[#383e4c] mb-2.5">
                         {proj.bullets.map((bullet) => (
                           <li key={bullet} className="text-justify">
                             {bullet}
@@ -208,16 +188,9 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
                         ))}
                       </ul>
 
-                      <div className="flex flex-wrap gap-1.5">
-                        {proj.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="font-mono text-[10px] font-bold text-[#2b2d42] bg-[#f0e9df] border border-[#c8bfb0] rounded px-2 py-0.5"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-[11px] text-[#6d7382] font-mono">
+                        {proj.tags.join(' · ')}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -225,19 +198,19 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
             </div>
 
             {/* Footer */}
-            <footer className="mt-6 pt-3 border-t border-dashed border-[#d3c9ba] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#6b6f8a]">
+            <footer className="mt-8 pt-3.5 border-t border-[#ece6dd] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#787d8a]">
               <span>
                 {data.footerPortfolio}{' '}
                 <a
                   href={cvContact.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#e07a5f] hover:underline"
+                  className="font-semibold text-[#c85a3f] hover:underline"
                 >
                   {cvContact.website}
                 </a>
               </span>
-              <span>{data.footerEdition}</span>
+              <span>{cvContact.fullName}</span>
             </footer>
           </div>
         </div>
