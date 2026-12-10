@@ -65,10 +65,10 @@ export const projectsData = [
     category: "group",
     status: "In Development • Prototype",
     isPrototype: true,
-    tagline: "Invite-only social gamified fitness PWA with Private Circles, P2P Bomb Missions, Live Group Run, and GPS anti-cheat verification.",
-    overview: "Cidash is an interactive fitness Progressive Web App (PWA) designed to overcome workout social anxiety on public platforms. Users exercise casually within trusted friend circles using an 8-character Invite Code system, run together synchronously via Live Group Run, challenge friends with coin-wagered P2P Bomb Missions, and compete fairly with quarterly (3-month) Season Resets.",
-    problemStatement: "Public fitness trackers often trigger social anxiety and comparison pressure, while lacking engaging peer-to-peer gamification and reliable anti-cheat verification for casual friend groups.",
-    roleDescription: "Full-Stack Developer. Built the React 18 PWA frontend (design token theming, GPS tracker with desktop simulation, Leaflet maps, Neo-Brutalist 1080x1920 Share Card) and NestJS 12 REST API modules (Squads/Circles, P2P Quests with cron expiration, Haversine Anti-Cheat, and Prisma/Supabase integration with offline fallback).",
+    tagline: "Invite-only social gamified fitness PWA with Private Circles, anti-spam P2P Bomb Missions, Live Group Run, MapLibre GL vector maps, and GPS anti-cheat verification.",
+    overview: "Cidash is an interactive fitness Progressive Web App (PWA) designed to overcome workout social anxiety on public platforms. Users exercise casually within trusted friend circles using an 8-character Invite Code system (Free/Premium capacity), run together synchronously via Live Group Run, challenge friends with coin-wagered anti-spam P2P Bomb Missions & non-pay-to-win Shield Tickets, and compete fairly with quarterly (3-month) Season Resets.",
+    problemStatement: "Public fitness trackers often trigger social anxiety and comparison pressure, while lacking balanced peer-to-peer gamification and reliable anti-cheat verification for casual friend groups.",
+    roleDescription: "Full-Stack Developer. Built the React PWA frontend (full-screen MapLibre GL vector maps, GPS tracker with IndexedDB recovery & desktop demo simulation, 1080x1920 Share Card via Web Share API) and NestJS 12 REST API modules (Private Circles, anti-spam P2P Bomb Missions with Shield/Snooze/Rest Mode, Live Group Run, Haversine Anti-Cheat, and Prisma 5 / Supabase integration).",
     teamSize: 4,
     contributionPercentage: 50,
     technologies: [
@@ -76,7 +76,7 @@ export const projectsData = [
       "TypeScript",
       "Vite 5",
       "Tailwind CSS",
-      "Leaflet",
+      "MapLibre GL",
       "NestJS",
       "Prisma ORM",
       "PostgreSQL / Supabase"
@@ -90,18 +90,18 @@ export const projectsData = [
       "/images/projects/cidash/screenshot-4.png",
       "/images/projects/cidash/screenshot-5.png"
     ],
-    liveUrl: "https://github.com/N11ch/Cidash",
+    liveUrl: "https://cidash-ten.vercel.app",
     githubUrl: "https://github.com/N11ch/Cidash",
     featured: true,
     keyFeatures: [
-      "Private Circle (Invite-Only): Create or join exclusive groups via unique 8-character codes (e.g., RUN8MORN) with Captain member management (kick/leave) and quarterly Season Resets.",
-      "P2P Custom Quest & Bomb Mission: Challenge circle friends with coin stakes (5–100 coins) & Rank Points, or deflect penalties using Shield Tickets.",
-      "Real-Time GPS & Server-Side Anti-Cheat: Live tracking of route, distance, pace, and calories with Haversine verification, speed-limit checks, and coordinate jump detection.",
-      "Live Group Run & Social Track Map Card: Synchronous running rooms with 5-second position sync & distance gaps, plus 1080x1920 Neo-Brutalist PNG share cards with QR invite codes."
+      "Private Circle (Invite-Only · Free & Premium Capacity): Create or join exclusive groups via unique 8-character codes (e.g., RUN8MORN) with Free (5 members) & Premium (25 members) capacity, Captain management (kick/leave), and quarterly Season Resets.",
+      "Anti-Spam P2P Bomb Mission & Balanced Coin Economy: Challenge Ready friends with coin stakes (5–100 coins) & Rank Points, protected by 1-active-mission limits, 24h Rest Mode, +12h Snooze, and non-pay-to-win Shield Tickets.",
+      "Real-Time GPS & Server-Side Anti-Cheat: Full-screen MapLibre GL vector map tracking route, distance, pace, and calories with IndexedDB session recovery, Haversine verification, vehicle speed checks, and coordinate jump detection.",
+      "Live Group Run & Social Track Map Card: Synchronous running rooms with 5-second position sync & distance gaps, plus 1080x1920 Neo-Brutalist PNG share cards with QR invite codes shared via Web Share API."
     ],
     challengesLearnings: [
-      "Engineered resilient GPS tracking in React using Geolocation API, sessionStorage persistence, and a Desktop Simulation mode alongside server-side Haversine anti-cheat validation.",
-      "Implemented CSS variable design tokens for seamless light/dark mode switching while locking brand gradients on exported 1080x1920 PNG social share cards."
+      "Engineered resilient full-screen MapLibre GL GPS tracking in React with Wake Lock, IndexedDB workout recovery, and Desktop Demo Simulation alongside server-side Haversine anti-cheat validation.",
+      "Designed a balanced, non-pay-to-win coin economy with tiered Shield Ticket pricing, anti-spam availability states (Ready / In Mission / Resting), and 50% coin refund mechanics."
     ]
   }
 ];
