@@ -1,7 +1,17 @@
-import { useEffect } from 'react';
-import { CV_PDF_URL } from '../utils/cvHost';
+import { useEffect, useState } from 'react';
+import CvDocument from './CvDocument';
+import {
+  CV_LANGUAGES,
+  CV_VERSIONS,
+  getCvPdfAsset,
+  getInitialCvLanguage,
+  getInitialCvVersion,
+} from '../utils/cvHost';
 
 export default function CvModal({ isOpen, onClose, isDarkMode, currentPalette }) {
+  const [activeVersion, setActiveVersion] = useState(() => getInitialCvVersion());
+  const [activeLang, setActiveLang] = useState(() => getInitialCvLanguage());
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -23,13 +33,17 @@ export default function CvModal({ isOpen, onClose, isDarkMode, currentPalette })
 
   if (!isOpen) return null;
 
+  const currentVersionMeta = CV_VERSIONS[activeVersion] || CV_VERSIONS.ats;
+  const currentLangMeta = CV_LANGUAGES[activeLang] || CV_LANGUAGES.en;
+  const pdfAsset = getCvPdfAsset(activeVersion, activeLang);
+
   const primary = currentPalette?.primary || '#e07a5f';
   const secondary = currentPalette?.secondary || '#81b29a';
   const borderHex = isDarkMode ? '#1a1c23' : '#2b2d42';
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex flex-col p-3 sm:p-5 bg-[#2b2d42]/85 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex flex-col p-2.5 sm:p-5 bg-[#2b2d42]/85 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Nicholas Kenji Curriculum Vitae"
@@ -43,7 +57,7 @@ export default function CvModal({ isOpen, onClose, isDarkMode, currentPalette })
       >
         {/* Top Action Bar */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b-3 ${
+          className={`flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b-3 shrink-0 ${
             isDarkMode ? 'border-[#1a1c23] bg-[#232630]' : 'border-[#2b2d42] bg-[#f8f4ee]'
           }`}
         >
@@ -63,73 +77,114 @@ export default function CvModal({ isOpen, onClose, isDarkMode, currentPalette })
                 style={{ color: primary }}
                 className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider"
               >
-                Private CV Link
+                {currentVersionMeta.title[activeLang]} &bull; {currentLangMeta.fullName}
               </p>
             </div>
           </div>
 
           {/* Right Controls */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <a
-              href={CV_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`px-3 py-2 rounded-xl border-2 font-mono text-xs font-bold transition-transform hover:-translate-y-0.5 ${
+            {/* Version Switcher (ATS vs Creative) */}
+            <div
+              role="group"
+              aria-label="Select CV Version"
+              className={`inline-flex items-center p-1 rounded-xl border-2 ${
                 isDarkMode
-                  ? 'bg-[#313543] text-white border-[#1a1c23] shadow-[3px_3px_0px_#1a1c23]'
-                  : 'bg-[#fffdf9] text-[#2b2d42] border-[#2b2d42] shadow-[3px_3px_0px_#2b2d42]'
+                  ? 'bg-[#1a1c23] border-[#3d4254]'
+                  : 'bg-[#ede5d8] border-[#2b2d42]'
               }`}
             >
-              Open Tab
-            </a>
+              {Object.values(CV_VERSIONS).map((ver) => {
+                const isActive = activeVersion === ver.id;
+                return (
+                  <button
+                    key={ver.id}
+                    type="button"
+                    onClick={() => setActiveVersion(ver.id)}
+                    style={
+                      isActive
+                        ? { backgroundColor: primary, borderColor: borderHex }
+                        : undefined
+                    }
+                    className={`px-2.5 sm:px-3 py-1 rounded-lg font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                      isActive
+                        ? 'text-white border-2 shadow-[2px_2px_0px_#2b2d42]'
+                        : isDarkMode
+                          ? 'text-slate-300 hover:text-white border-2 border-transparent'
+                          : 'text-[#2b2d42] hover:text-black border-2 border-transparent'
+                    }`}
+                  >
+                    {ver.label}
+                  </button>
+                );
+              })}
+            </div>
 
+            {/* Language Switcher (EN default vs ID) */}
+            <div
+              role="group"
+              aria-label="Select CV Language"
+              className={`inline-flex items-center p-1 rounded-xl border-2 ${
+                isDarkMode
+                  ? 'bg-[#1a1c23] border-[#3d4254]'
+                  : 'bg-[#ede5d8] border-[#2b2d42]'
+              }`}
+            >
+              {Object.values(CV_LANGUAGES).map((language) => {
+                const isActive = activeLang === language.id;
+                return (
+                  <button
+                    key={language.id}
+                    type="button"
+                    onClick={() => setActiveLang(language.id)}
+                    style={
+                      isActive
+                        ? { backgroundColor: secondary, borderColor: borderHex }
+                        : undefined
+                    }
+                    className={`px-2.5 py-1 rounded-lg font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                      isActive
+                        ? 'text-white border-2 shadow-[2px_2px_0px_#2b2d42]'
+                        : isDarkMode
+                          ? 'text-slate-300 hover:text-white border-2 border-transparent'
+                          : 'text-[#2b2d42] hover:text-black border-2 border-transparent'
+                    }`}
+                  >
+                    {language.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Download PDF */}
             <a
-              href={CV_PDF_URL}
-              download="Nicholas-Kenji-CV.pdf"
+              href={pdfAsset.url}
+              download={pdfAsset.downloadName}
               style={{ backgroundColor: secondary, borderColor: borderHex }}
               className="px-3 py-2 rounded-xl border-2 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#2b2d42] transition-transform hover:-translate-y-0.5"
             >
               Download PDF
             </a>
 
+            {/* View Portfolio */}
             <button
               type="button"
               onClick={onClose}
               style={{ backgroundColor: primary }}
-              className="px-4 py-2 rounded-xl border-2 border-[#2b2d42] font-mono text-xs font-black uppercase tracking-wider text-white shadow-[3px_3px_0px_#2b2d42] transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 rounded-xl border-2 border-[#2b2d42] font-mono text-xs font-black uppercase tracking-wider text-white shadow-[3px_3px_0px_#2b2d42] transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
-              View Portfolio →
+              {activeLang === 'id' ? 'Lihat Portofolio →' : 'View Portfolio →'}
             </button>
           </div>
         </div>
 
-        {/* PDF Viewer Area */}
-        <div className="relative flex-1 w-full bg-[#1a1c23] overflow-hidden">
-          <iframe
-            src={`${CV_PDF_URL}#view=FitH`}
-            title="Nicholas Kenji CV"
-            className="w-full h-full border-0"
-          />
-
-          {/* Mobile / Fallback helper bar at bottom for browsers that restrict inline PDFs */}
-          <div
-            className={`sm:hidden absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 text-xs font-mono ${
-              isDarkMode
-                ? 'bg-[#232630]/95 text-slate-200 border-[#1a1c23]'
-                : 'bg-[#fffdf9]/95 text-[#2b2d42] border-[#2b2d42]'
-            }`}
-          >
-            <span>PDF not displaying?</span>
-            <a
-              href={CV_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: primary }}
-              className="font-bold underline"
-            >
-              Open PDF directly
-            </a>
-          </div>
+        {/* Live Web CV Document Canvas */}
+        <div
+          className={`flex-1 w-full overflow-y-auto px-3 py-5 sm:px-6 sm:py-8 ${
+            isDarkMode ? 'bg-[#1a1c23]' : 'bg-[#e9e2d6]'
+          }`}
+        >
+          <CvDocument version={activeVersion} lang={activeLang} />
         </div>
       </div>
     </div>
