@@ -5,16 +5,16 @@ export const CV_VERSIONS = {
     id: 'ats',
     label: 'ATS',
     title: {
-      en: 'ATS-Friendly (No Photo)',
-      id: 'Versi ATS (Tanpa Foto)',
+      en: 'ATS-Friendly',
+      id: 'Versi ATS',
     },
   },
   creative: {
     id: 'creative',
     label: 'Creative',
     title: {
-      en: 'Creative Edition (With Photo)',
-      id: 'Versi Creative (Dengan Foto)',
+      en: 'Creative Edition',
+      id: 'Versi Creative',
     },
   },
 };

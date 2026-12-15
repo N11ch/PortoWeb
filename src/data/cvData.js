@@ -14,8 +14,6 @@ export const cvContact = {
 export const cvData = {
   en: {
     langLabel: 'EN',
-    headline: 'Computer Science Student | Full-Stack Web & Mobile Developer',
-    creativeRoleTag: 'Full-Stack Web & Mobile Developer',
     creativeSub: 'Computer Science Student at BINUS University • Aspiring Software Engineer',
     sections: {
       contact: 'Contact',
@@ -36,9 +34,9 @@ export const cvData = {
     footerPortfolio: 'Full portfolio:',
     footerEdition: 'CV Creative Edition',
     summary:
-      '5th-semester Computer Science student at BINUS University focused on Full-Stack Web and Mobile Development. Experienced in building end-to-end applications using React, TypeScript, NestJS, Node.js/Express, Flutter, and relational databases (PostgreSQL & MySQL). Practiced in modular code architecture, REST API design, and team collaboration, eager to learn and contribute within a software engineering team.',
+      '5th-semester Computer Science student at BINUS University with a strong curiosity for how technology solves everyday problems. I enjoy turning ideas into practical digital products, learning new concepts quickly, and collaborating closely with others to deliver thoughtful work. Currently looking to grow my experience and contribute positively within a software engineering team.',
     creativeSummary:
-      '5th-semester Computer Science student at BINUS University focused on Full-Stack Web and Mobile Development. Experienced in building end-to-end applications with React, TypeScript, NestJS, Flutter, and SQL databases (PostgreSQL & MySQL). Committed to clean code architecture, functional UI/UX design, and ready to learn and contribute in a software engineering team.',
+      '5th-semester Computer Science student at BINUS University who enjoys turning ideas into simple, useful digital products. A fast learner and collaborative teammate who values clean work, clear communication, and continuous growth—ready to learn and contribute in a professional engineering environment.',
     education: [
       {
         school: 'Bina Nusantara University (BINUS University)',
@@ -59,38 +57,28 @@ export const cvData = {
     ],
     skillGroups: [
       {
-        category: 'Languages & Fundamentals',
-        shortCategory: 'Languages & Core',
-        items: ['JavaScript', 'TypeScript', 'C', 'HTML', 'CSS', 'Data Structures & Algorithms'],
-        pills: ['JavaScript', 'TypeScript', 'C', 'HTML/CSS', 'DSA'],
+        category: 'Programming Languages',
+        shortCategory: 'Programming Languages',
+        items: ['JavaScript', 'TypeScript', 'C', 'Kotlin', 'HTML', 'CSS'],
+        pills: ['JavaScript', 'TypeScript', 'C', 'Kotlin', 'HTML/CSS'],
       },
       {
-        category: 'Frontend & Mobile',
-        shortCategory: 'Frontend & Mobile',
-        items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'Kotlin'],
-        pills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'Kotlin'],
+        category: 'Frameworks & Libraries',
+        shortCategory: 'Frameworks & Libraries',
+        items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'NestJS', 'Node.js', 'Express.js', 'Prisma ORM'],
+        pills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'NestJS', 'Node.js', 'Express.js', 'Prisma ORM'],
       },
       {
-        category: 'Backend & Database',
-        shortCategory: 'Backend & Database',
-        items: [
-          'NestJS',
-          'Node.js',
-          'Express.js',
-          'PostgreSQL',
-          'MySQL',
-          'Supabase',
-          'Prisma ORM',
-          'REST API',
-          'JWT Authentication',
-        ],
-        pills: ['NestJS', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'Supabase', 'Prisma ORM', 'REST API'],
+        category: 'Databases & Concepts',
+        shortCategory: 'Databases & Concepts',
+        items: ['PostgreSQL', 'MySQL', 'Supabase', 'REST API', 'JWT Authentication', 'Data Structures & Algorithms'],
+        pills: ['PostgreSQL', 'MySQL', 'Supabase', 'REST API', 'JWT', 'DSA'],
       },
       {
         category: 'Tools & Workflow',
         shortCategory: 'Tools',
         items: ['Git', 'GitHub', 'VS Code', 'Antigravity CLI'],
-        pills: ['GitHub', 'VS Code', 'Antigravity CLI'],
+        pills: ['Git', 'GitHub', 'VS Code', 'Antigravity CLI'],
       },
     ],
     projects: [
@@ -143,8 +131,6 @@ export const cvData = {
   },
   id: {
     langLabel: 'ID',
-    headline: 'Computer Science Student | Full-Stack Web & Mobile Developer',
-    creativeRoleTag: 'Full-Stack Web & Mobile Developer',
     creativeSub: 'Mahasiswa Computer Science BINUS University • Aspiring Software Engineer',
     sections: {
       contact: 'Kontak',
@@ -165,9 +151,9 @@ export const cvData = {
     footerPortfolio: 'Portofolio lengkap:',
     footerEdition: 'CV Creative Edition',
     summary:
-      'Mahasiswa Computer Science BINUS University semester 5 yang berfokus pada Full-Stack Web dan Mobile Development. Berpengalaman membangun aplikasi end-to-end menggunakan React, TypeScript, NestJS, Node.js/Express, Flutter, serta database relasional PostgreSQL dan MySQL. Terbiasa menerapkan arsitektur kode modular, perancangan REST API, serta kolaborasi tim, dan siap belajar serta berkontribusi dalam tim rekayasa perangkat lunak.',
+      'Mahasiswa Computer Science semester 5 di BINUS University yang memiliki rasa ingin tahu tinggi terhadap bagaimana teknologi dapat menyelesaikan masalah sehari-hari. Saya senang mengubah ide menjadi produk digital yang bermanfaat, cepat beradaptasi dengan hal baru, dan terbiasa bekerja sama dalam tim. Saat ini saya ingin terus berkembang dan memberikan kontribusi positif di lingkungan profesional.',
     creativeSummary:
-      'Mahasiswa Computer Science BINUS University semester 5 yang berfokus pada pengembangan Full-Stack Web dan Mobile. Berpengalaman membangun aplikasi end-to-end menggunakan React, TypeScript, NestJS, Flutter, serta database SQL (PostgreSQL & MySQL). Mengutamakan arsitektur kode yang bersih, desain UI/UX fungsional, serta siap belajar dan berkontribusi dalam tim rekayasa perangkat lunak.',
+      'Mahasiswa Computer Science semester 5 di BINUS University yang senang mengubah ide menjadi produk digital yang sederhana dan bermanfaat. Cepat belajar, komunikatif, dan terbiasa berkolaborasi dalam tim—siap berkembang serta berkontribusi di lingkungan rekayasa perangkat lunak profesional.',
     education: [
       {
         school: 'Universitas Bina Nusantara (BINUS University)',
@@ -188,38 +174,28 @@ export const cvData = {
     ],
     skillGroups: [
       {
-        category: 'Languages & Fundamentals',
-        shortCategory: 'Languages & Core',
-        items: ['JavaScript', 'TypeScript', 'C', 'HTML', 'CSS', 'Algoritma & Struktur Data'],
-        pills: ['JavaScript', 'TypeScript', 'C', 'HTML/CSS', 'DSA'],
+        category: 'Bahasa Pemrograman',
+        shortCategory: 'Bahasa Pemrograman',
+        items: ['JavaScript', 'TypeScript', 'C', 'Kotlin', 'HTML', 'CSS'],
+        pills: ['JavaScript', 'TypeScript', 'C', 'Kotlin', 'HTML/CSS'],
       },
       {
-        category: 'Frontend & Mobile',
-        shortCategory: 'Frontend & Mobile',
-        items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'Kotlin'],
-        pills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'Kotlin'],
+        category: 'Framework & Library',
+        shortCategory: 'Framework & Library',
+        items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'NestJS', 'Node.js', 'Express.js', 'Prisma ORM'],
+        pills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter', 'NestJS', 'Node.js', 'Express.js', 'Prisma ORM'],
       },
       {
-        category: 'Backend & Database',
-        shortCategory: 'Backend & Database',
-        items: [
-          'NestJS',
-          'Node.js',
-          'Express.js',
-          'PostgreSQL',
-          'MySQL',
-          'Supabase',
-          'Prisma ORM',
-          'REST API',
-          'JWT Authentication',
-        ],
-        pills: ['NestJS', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'Supabase', 'Prisma ORM', 'REST API'],
+        category: 'Database & Konsep',
+        shortCategory: 'Database & Konsep',
+        items: ['PostgreSQL', 'MySQL', 'Supabase', 'REST API', 'JWT Authentication', 'Algoritma & Struktur Data'],
+        pills: ['PostgreSQL', 'MySQL', 'Supabase', 'REST API', 'JWT', 'DSA'],
       },
       {
         category: 'Tools & Workflow',
         shortCategory: 'Tools',
         items: ['Git', 'GitHub', 'VS Code', 'Antigravity CLI'],
-        pills: ['GitHub', 'VS Code', 'Antigravity CLI'],
+        pills: ['Git', 'GitHub', 'VS Code', 'Antigravity CLI'],
       },
     ],
     projects: [

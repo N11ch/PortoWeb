@@ -137,10 +137,7 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
                 <h1 className="text-3xl sm:text-[32px] font-extrabold tracking-tight text-[#1f2430] leading-tight">
                   {cvContact.fullName}
                 </h1>
-                <p className="text-sm font-semibold text-[#c85a3f] mt-1">
-                  {data.creativeRoleTag}
-                </p>
-                <p className="text-xs text-[#646a78] mt-1">
+                <p className="text-xs text-[#646a78] mt-1.5">
                   {data.creativeSub}
                 </p>
               </header>
@@ -218,50 +215,56 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
     );
   }
 
-  // ATS VERSION (Single-column, No Photo, Clean Black-on-White)
+  // ATS VERSION (Single-column, With Photo, Clean Black-on-White)
   return (
     <article className="w-full max-w-[820px] mx-auto bg-white text-[#111111] rounded-xl sm:rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] border border-slate-300 px-6 py-8 sm:px-12 sm:py-11 font-sans">
-      {/* Header (No Photo) */}
-      <header className="text-center pb-4 mb-5 border-b-2 border-[#111111]">
-        <h1 className="text-2xl sm:text-[26px] font-bold uppercase tracking-wider text-black mb-1">
-          {cvContact.fullName}
-        </h1>
-        <p className="text-xs sm:text-sm font-semibold text-[#222222] mb-2">
-          {data.headline}
-        </p>
-        <div className="text-xs text-[#222222] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span>{cvContact.phone}</span>
-          <span className="text-[#666666]">|</span>
-          <a href={`mailto:${cvContact.email}`} className="hover:underline">
-            {cvContact.email}
-          </a>
-          <span className="text-[#666666]">|</span>
-          <a
-            href={cvContact.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            {cvContact.website}
-          </a>
-          <span className="hidden sm:inline text-[#666666]">|</span>
-          <a
-            href={cvContact.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            {cvContact.githubLabel}
-          </a>
-          <span className="text-[#666666]">|</span>
-          <a
-            href={cvContact.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            {cvContact.linkedinShortUrl}
-          </a>
+      {/* Header (With Photo) */}
+      <header className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 pb-4 mb-5 border-b-2 border-[#111111]">
+        <div className="w-20 h-24 sm:w-[88px] sm:h-[106px] rounded-md overflow-hidden border border-[#cccccc] bg-[#f8f8f8] shrink-0">
+          <img
+            src={profilePic}
+            alt={cvContact.fullName}
+            className="w-full h-full object-cover object-[center_15%]"
+          />
+        </div>
+        <div className="flex-1 text-center sm:text-left">
+          <h1 className="text-2xl sm:text-[26px] font-bold uppercase tracking-wider text-black mb-1.5">
+            {cvContact.fullName}
+          </h1>
+          <div className="text-xs text-[#222222] leading-relaxed flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+            <span>{cvContact.phone}</span>
+            <span className="text-[#666666]">|</span>
+            <a href={`mailto:${cvContact.email}`} className="hover:underline">
+              {cvContact.email}
+            </a>
+            <span className="text-[#666666]">|</span>
+            <a
+              href={cvContact.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              {cvContact.website}
+            </a>
+            <span className="hidden sm:inline text-[#666666]">|</span>
+            <a
+              href={cvContact.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              {cvContact.githubLabel}
+            </a>
+            <span className="text-[#666666]">|</span>
+            <a
+              href={cvContact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              {cvContact.linkedinShortUrl}
+            </a>
+          </div>
         </div>
       </header>
 
