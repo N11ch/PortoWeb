@@ -1,19 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Neo-Brutalist Hard Offset Shadow -->
-  <rect x="9" y="9" width="49" height="49" rx="13" fill="#2b2d42" />
-  
-  <!-- Foreground Brand Tile (Terracotta) -->
-  <rect x="5" y="5" width="49" height="49" rx="13" fill="#e07a5f" stroke="#2b2d42" stroke-width="3.5" stroke-linejoin="round" />
-  
-  <!-- "NK" Bold Monogram -->
-  <text 
-    x="29.5" 
-    y="39" 
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" 
-    font-size="25" 
-    font-weight="900" 
-    fill="#ffffff" 
-    text-anchor="middle"
-    letter-spacing="-0.5px"
-  >NK</text>
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="12" fill="#eef3f7" />
+  <polygon points="6,11 11.5,9 11.5,39 6,37" fill="#0e2a47" />
+  <polygon points="6,11 11.5,9 26.5,37 21,39" fill="#1c4e7a" />
+  <polygon points="18,31.5 21,37 21,29" fill="#061526" opacity="0.35" />
+  <polygon points="21,9 26.5,11 26.5,39 21,37" fill="#0e2a47" />
+  <polygon points="26.5,24.5 31.5,23 41.5,39 35,39" fill="#1c4e7a" />
+  <polygon points="26.5,24.5 31.5,23 29.5,29.5" fill="#061526" opacity="0.4" />
+  <polygon points="26.5,25 40.5,9 42,14.5 26.5,30" fill="#3d79aa" />
+  <polygon points="26.5,21.5 31.5,24.8 26.5,28" fill="#d13b2e" />
 </svg>

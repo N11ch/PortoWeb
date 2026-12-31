@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Marquee from './components/Marquee';
+import GreatWaveHero from './components/GreatWaveHero';
+import WaveMarquee from './components/WaveMarquee';
+import ContinuousWaveBackdrop from './components/ContinuousWaveBackdrop';
 import About from './components/About';
 import Projects from './components/Projects';
-import ProjectModal from './components/ProjectModal';
 import Contact from './components/Contact';
+import ProjectModal from './components/ProjectModal';
 import TerminalModal from './components/TerminalModal';
 import CvModal from './components/CvModal';
-import InteractiveBackground from './components/InteractiveBackground';
-import { palettes } from './data/palettes';
+import WashiAtmosphere from './components/WashiAtmosphere';
 import { isCvSubdomain } from './utils/cvHost';
+
+const cvSubdomainButtonClasses =
+  'fixed top-5 right-5 z-50 washi-btn px-4 py-2.5 rounded-full bg-[var(--vermilion)] text-white font-mono-jp text-xs font-bold uppercase tracking-wider cursor-pointer';
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [activePaletteId, setActivePaletteId] = useState('terracotta');
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedSkillFilter, setSelectedSkillFilter] = useState(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
@@ -25,102 +27,95 @@ function App() {
     document.title =
       isCvDomain && isCvOpen
         ? 'Nicholas Kenji | Curriculum Vitae'
-        : 'Nicholas Kenji | Aspiring Software Engineer';
+        : 'Nicholas Kenji | Full-Stack Software Engineer';
   }, [isCvDomain, isCvOpen]);
 
-  const currentPalette = palettes[activePaletteId] || palettes.terracotta;
-
-  // Background and Text colors based on mode & palette
-  const bgColor = isDarkMode ? currentPalette.bgDark : currentPalette.bgLight;
-  const textColor = isDarkMode ? '#f4f1de' : currentPalette.border;
+  // Ultra-smooth continuous vertical ocean depth gradient (pixel-matched to Hero wave bottom #6ca3cb)
+  const continuousOceanBg = isDarkMode
+    ? 'linear-gradient(180deg, #0c2036 0%, #0a1c30 28%, #09182a 58%, #071423 85%, #071220 100%)'
+    : 'linear-gradient(180deg, #6ca3cb 0%, #5892be 20%, #417ca9 42%, #2b6290 64%, #1a4770 84%, #113252 100%)';
 
   return (
-    <div 
-      style={{ backgroundColor: bgColor, color: textColor }}
-      className="min-h-screen font-sans selection:bg-[#f2cc8f] selection:text-[#2b2d42] relative transition-colors duration-700 ease-in-out overflow-x-hidden w-full max-w-full"
+    <div
+      className={`${
+        isDarkMode ? 'theme-tsukiyo' : ''
+      } min-h-screen relative overflow-x-hidden w-full max-w-full bg-[var(--washi-bg)] text-[var(--sumi)] selection:bg-[#d13b2e]/20 selection:text-[var(--sumi)]`}
     >
-      
-      {/* Simple, Smooth Interactive Dot-Grid Canvas Background */}
-      <InteractiveBackground isDarkMode={isDarkMode} currentPalette={currentPalette} />
+      {/* Fixed Cold-Press Paper Grain Overlay */}
+      <div className="washi-grain-overlay" aria-hidden="true" />
 
-      {/* Sticky Navigation Bar */}
+      {/* Subtle Floating Sea-Spray & Indigo Mist Particles */}
+      <WashiAtmosphere isDarkMode={isDarkMode} />
+
+      {/* Sticky Paper Navigation */}
       <Navbar
         isDarkMode={isDarkMode}
         setIsDarkMode={setIsDarkMode}
         onOpenTerminal={() => setIsTerminalOpen(true)}
-        activePaletteId={activePaletteId}
-        setActivePaletteId={setActivePaletteId}
       />
 
-      {/* Hero Section */}
-      <Hero 
-        isDarkMode={isDarkMode} 
-        currentPalette={currentPalette} 
-      />
+      {/* Continuous Vertical 3D Paper-Cut World: Sky -> Great Wave -> Ocean Currents -> Deep Wave Footer */}
+      <main className="relative z-10">
+        <GreatWaveHero isDarkMode={isDarkMode} />
 
-      {/* Infinite Retro Marquee Ticker */}
-      <Marquee isDarkMode={isDarkMode} currentPalette={currentPalette} />
+        {/* Unbroken Ocean Continuation Canvas from Hero bottom all the way to Footer */}
+        <div
+          style={{ background: continuousOceanBg }}
+          className="relative seigaiha-bg transition-colors duration-700"
+        >
+          <ContinuousWaveBackdrop isDarkMode={isDarkMode} />
 
-      {/* About & Skill Matrix Section */}
-      <About
-        isDarkMode={isDarkMode}
-        currentPalette={currentPalette}
-        onSelectSkillFilter={(skill) => setSelectedSkillFilter(skill)}
-        selectedSkill={selectedSkillFilter}
-      />
+          <About
+            isDarkMode={isDarkMode}
+            onSelectSkillFilter={(skill) => setSelectedSkillFilter(skill)}
+            selectedSkill={selectedSkillFilter}
+          />
 
-      {/* Projects Showcase (Individual vs Group Projects) */}
-      <Projects
-        isDarkMode={isDarkMode}
-        currentPalette={currentPalette}
-        onSelectProject={(proj) => setSelectedProject(proj)}
-        selectedSkillFilter={selectedSkillFilter}
-        onClearSkillFilter={() => setSelectedSkillFilter(null)}
-      />
+          <WaveMarquee isDarkMode={isDarkMode} />
 
-      {/* Contact & Footer Section */}
-      <Contact isDarkMode={isDarkMode} currentPalette={currentPalette} />
+          <Projects
+            onSelectProject={(proj) => setSelectedProject(proj)}
+            selectedSkillFilter={selectedSkillFilter}
+            onClearSkillFilter={() => setSelectedSkillFilter(null)}
+          />
 
-      {/* Project Detail Modal */}
+          <Contact isDarkMode={isDarkMode} />
+        </div>
+      </main>
+
+      {/* Project Folio Modal */}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
-          isDarkMode={isDarkMode}
-          currentPalette={currentPalette}
         />
       )}
 
-      {/* Terminal CLI Modal Easter Egg */}
+      {/* Terminal CLI Easter Egg */}
       <TerminalModal
         isOpen={isTerminalOpen}
         onClose={() => setIsTerminalOpen(false)}
       />
 
-      {/* Dedicated CV Subdomain Overlay (only available on cv.nicholaskenji.com) */}
+      {/* Dedicated CV Subdomain Overlay (cv.nicholaskenji.com) */}
       {isCvDomain && (
         <>
           <CvModal
             isOpen={isCvOpen}
             onClose={() => setIsCvOpen(false)}
             isDarkMode={isDarkMode}
-            currentPalette={currentPalette}
           />
-
           {!isCvOpen && (
             <button
               type="button"
               onClick={() => setIsCvOpen(true)}
-              style={{ backgroundColor: currentPalette.primary }}
-              className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl border-3 border-[#2b2d42] font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-[5px_5px_0px_#2b2d42] transition-transform hover:-translate-y-1 cursor-pointer"
+              className={cvSubdomainButtonClasses}
             >
-              <span>📄</span>
-              <span>View CV</span>
+              View CV
             </button>
           )}
         </>
       )}
-
     </div>
   );
 }
