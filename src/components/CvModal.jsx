@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import CvDocument from './CvDocument';
-import Logo from './Logo';
 import {
   CV_LANGUAGES,
   CV_VERSIONS,
@@ -48,17 +47,14 @@ export default function CvModal({ isOpen, onClose, isDarkMode }) {
       <div className="flex flex-col w-full max-w-6xl mx-auto h-full rounded-2xl sm:rounded-3xl washi-sheet overflow-hidden">
         {/* Top Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-[var(--paper-border)] bg-[var(--washi-surface)] shrink-0">
-          {/* Left Identity with Origami NK Logo */}
-          <div className="flex items-center gap-3">
-            <Logo isDarkMode={isDarkMode} className="w-9 h-9 shrink-0" />
-            <div>
-              <h1 className="font-serif-jp font-bold text-sm sm:text-base tracking-tight leading-tight text-[var(--sumi)]">
-                Nicholas Kenji Curriculum Vitae
-              </h1>
-              <p className="font-mono-jp text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--vermilion)]">
-                {currentVersionMeta.title[activeLang]} &bull; {currentLangMeta.fullName}
-              </p>
-            </div>
+          {/* Left Identity */}
+          <div>
+            <h1 className="font-serif-jp font-bold text-sm sm:text-base tracking-tight leading-tight text-[var(--sumi)]">
+              Nicholas Kenji Curriculum Vitae
+            </h1>
+            <p className="font-mono-jp text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--vermilion)]">
+              {currentVersionMeta.title[activeLang]} &bull; {currentLangMeta.fullName}
+            </p>
           </div>
 
           {/* Right Controls */}

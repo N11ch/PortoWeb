@@ -1,6 +1,5 @@
 import { cvContact, cvData } from '../data/cvData';
 import profilePic from '../assets/PP_Kacamata.jpg';
-import Logo from './Logo';
 
 export default function CvDocument({ version = 'ats', lang = 'en' }) {
   const data = cvData[lang] || cvData.en;
@@ -138,16 +137,13 @@ export default function CvDocument({ version = 'ats', lang = 'en' }) {
           <div className="flex-1 p-6 sm:p-9 flex flex-col justify-between bg-white">
             <div>
               {/* Header */}
-              <header className="pb-5 mb-6 border-b border-[#e2ebf2] flex items-start justify-between gap-4">
-                <div>
-                  <h1 className="font-serif-jp text-3xl sm:text-[32px] font-extrabold tracking-tight text-[#0e2a47] leading-tight">
-                    {cvContact.fullName}
-                  </h1>
-                  <p className="text-xs text-[#4b6075] mt-1.5 font-medium">
-                    {data.creativeSub}
-                  </p>
-                </div>
-                <Logo isDarkMode={false} className="w-9 h-9 shrink-0" />
+              <header className="pb-5 mb-6 border-b border-[#e2ebf2]">
+                <h1 className="font-serif-jp text-3xl sm:text-[32px] font-extrabold tracking-tight text-[#0e2a47] leading-tight">
+                  {cvContact.fullName}
+                </h1>
+                <p className="text-xs text-[#4b6075] mt-1.5 font-medium">
+                  {data.creativeSub}
+                </p>
               </header>
 
               {/* Summary */}
