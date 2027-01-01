@@ -4,18 +4,46 @@ import ScrollReveal from './ScrollReveal';
 import profilePic from '../assets/PP_Kacamata.jpg';
 
 const radarAxes = [
-  { label: 'Frontend', value: 92, category: 'Frontend' },
-  { label: 'Backend', value: 88, category: 'Backend & Database' },
-  { label: 'Database', value: 84, category: 'Backend & Database' },
-  { label: 'Mobile', value: 76, category: 'Mobile' },
-  { label: 'CS Core', value: 82, category: 'Languages' },
+  { label: 'Frontend', level: 92, tier: 'Core Focus', category: 'Frontend', detail: 'React, TypeScript, Tailwind CSS' },
+  { label: 'Backend', level: 88, tier: 'Core Focus', category: 'Backend & Database', detail: 'NestJS, Node.js, Express, REST APIs' },
+  { label: 'Database', level: 84, tier: 'Core Focus', category: 'Backend & Database', detail: 'PostgreSQL, Prisma ORM, MySQL' },
+  { label: 'Mobile', level: 74, tier: 'Secondary', category: 'Mobile', detail: 'Flutter, Kotlin Android' },
+  { label: 'CS Core', level: 82, tier: 'Foundation', category: 'Languages', detail: 'Data Structures, Algorithms, C' },
 ];
 
-const domainBars = [
-  { label: 'React / TypeScript / Tailwind', pct: 92, color: '#0e2a47', filter: 'React' },
-  { label: 'NestJS / Node.js / Express', pct: 88, color: '#1c4e7a', filter: 'NestJS' },
-  { label: 'PostgreSQL / Prisma / MySQL', pct: 85, color: '#2e6a9e', filter: 'PostgreSQL / Supabase' },
-  { label: 'Flutter / Kotlin Mobile', pct: 76, color: '#d13b2e', filter: 'Flutter' },
+const domainTracks = [
+  {
+    domain: 'Frontend',
+    label: 'React · TypeScript · Tailwind',
+    tier: 'Primary',
+    summary: 'Responsive SPAs, PWAs, interactive UIs & vector maps',
+    accent: '#0e2a47',
+    filter: 'React',
+  },
+  {
+    domain: 'Backend',
+    label: 'NestJS · Node.js · Express',
+    tier: 'Primary',
+    summary: 'Modular REST APIs, JWT/OAuth auth & DTO validation',
+    accent: '#1c4e7a',
+    filter: 'NestJS',
+  },
+  {
+    domain: 'Database',
+    label: 'PostgreSQL · Prisma · MySQL',
+    tier: 'Primary',
+    summary: 'Relational schema design, transactions & Supabase',
+    accent: '#2e6a9e',
+    filter: 'PostgreSQL / Supabase',
+  },
+  {
+    domain: 'Mobile',
+    label: 'Flutter · Kotlin',
+    tier: 'Secondary',
+    summary: 'Feature-first mobile clients & REST API integration',
+    accent: '#d13b2e',
+    filter: 'Flutter',
+  },
 ];
 
 function polarToCartesian(cx, cy, r, angleDeg) {
@@ -48,7 +76,7 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
 
   const dataPoints = radarAxes
     .map((axis, i) => {
-      const p = polarToCartesian(cx, cy, (axis.value / 100) * maxR, i * step);
+      const p = polarToCartesian(cx, cy, (axis.level / 100) * maxR, i * step);
       return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
     })
     .join(' ');
@@ -81,10 +109,18 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                 alt="Nicholas Kenji"
                 className="w-16 h-16 rounded-2xl object-cover object-top shrink-0 border border-[var(--paper-border)]"
               />
-              <div className="space-y-1.5">
-                <h3 className="font-serif-jp text-lg sm:text-xl font-bold text-[var(--sumi)]">
-                  Hi, I&rsquo;m Nicholas Kenji Angesti
-                </h3>
+              <div className="space-y-1.5 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-serif-jp text-lg sm:text-xl font-bold text-[var(--sumi)]">
+                    Hi, I&rsquo;m Nicholas Kenji Angesti
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="hanko-seal hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] tracking-widest shrink-0 select-none"
+                  >
+                    NK
+                  </span>
+                </div>
                 <p className="text-sm sm:text-[15px] text-[var(--sumi-muted)] leading-relaxed">
                   I am a 5th semester Computer Science student at BINUS University who loves turning ideas into practical digital products. I mainly focus on Full Stack Web Development with React, TypeScript, NestJS, and PostgreSQL, while also exploring mobile apps in Flutter and Kotlin. I enjoy writing clean code, learning quickly, and collaborating with teams to build software that feels great to use.
                 </p>
@@ -110,8 +146,8 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                 </div>
                 <span className="font-mono-jp text-[11px] font-bold text-[var(--indigo)]">
                   {hoveredAxis !== null
-                    ? `${radarAxes[hoveredAxis].label}: ${radarAxes[hoveredAxis].value}%`
-                    : 'Hover nodes'}
+                    ? `${radarAxes[hoveredAxis].label} · ${radarAxes[hoveredAxis].tier}`
+                    : 'Click node to filter'}
                 </span>
               </div>
 
@@ -162,7 +198,7 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
 
                   {/* Interactive Data Vertices & Labels */}
                   {radarAxes.map((axis, i) => {
-                    const pt = polarToCartesian(cx, cy, (axis.value / 100) * maxR, i * step);
+                    const pt = polarToCartesian(cx, cy, (axis.level / 100) * maxR, i * step);
                     const lbl = polarToCartesian(cx, cy, maxR + 24, i * step);
                     const active = hoveredAxis === i;
                     return (
@@ -197,9 +233,17 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                 </svg>
               </div>
 
+              <p className="font-mono-jp text-[11px] text-center text-[var(--sumi-muted)] min-h-[1.25rem] mb-2">
+                {hoveredAxis !== null
+                  ? radarAxes[hoveredAxis].detail
+                  : 'Relative focus across web, backend, mobile & CS fundamentals'}
+              </p>
+
               <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--paper-border)] text-center font-mono-jp">
                 <div>
-                  <span className="block text-base font-extrabold text-[var(--sumi)]">14</span>
+                  <span className="block text-base font-extrabold text-[var(--sumi)]">
+                    {skillsData.length}
+                  </span>
                   <span className="text-[10px] text-[var(--sumi-muted)] uppercase">Tools</span>
                 </div>
                 <div>
@@ -219,7 +263,7 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
           <div className="lg:col-span-7 flex flex-col">
             <ScrollReveal direction="right" delay={140} className="h-full">
             <div className="h-full washi-sheet rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-              {/* Visual Proficiency Meter Chart */}
+              {/* Core Focus Domain Tracks */}
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div>
@@ -227,38 +271,53 @@ export default function About({ isDarkMode, onSelectSkillFilter, selectedSkill }
                       Core Focus
                     </span>
                     <h3 className="font-serif-jp text-xl font-bold text-[var(--sumi)]">
-                      Domain Strength
+                      Engineering Domains
                     </h3>
                   </div>
                   <span className="font-mono-jp text-[11px] text-[var(--sumi-muted)]">
-                    Click bar to filter
+                    Click to filter projects
                   </span>
                 </div>
 
-                <div className="space-y-3.5">
-                  {domainBars.map((bar) => (
-                    <button
-                      key={bar.label}
-                      onClick={() => handleSkillClick(bar.filter)}
-                      className="w-full text-left group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between font-mono-jp text-xs mb-1.5">
-                        <span className="font-bold text-[var(--sumi)] group-hover:text-[var(--vermilion)] transition-colors">
-                          {bar.label}
-                        </span>
-                        <span className="font-bold text-[var(--indigo)]">{bar.pct}%</span>
-                      </div>
-                      <div className="h-2.5 rounded-full washi-inset overflow-hidden">
-                        <div
-                          style={{
-                            width: `${bar.pct}%`,
-                            backgroundColor: isDarkMode && bar.color === '#0e2a47' ? '#4b89bd' : bar.color,
-                          }}
-                          className="h-full rounded-full transition-all duration-500 group-hover:opacity-90"
-                        />
-                      </div>
-                    </button>
-                  ))}
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {domainTracks.map((track) => {
+                    const barColor =
+                      isDarkMode && track.accent === '#0e2a47' ? '#4b89bd' : track.accent;
+                    return (
+                      <button
+                        key={track.label}
+                        onClick={() => handleSkillClick(track.filter)}
+                        className="w-full text-left p-3.5 rounded-xl washi-inset hover:border-[var(--indigo)] transition-all group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <div className="flex items-center gap-2">
+                            <span
+                              style={{ backgroundColor: barColor }}
+                              className="h-2 w-2 rounded-full shrink-0"
+                            />
+                            <span className="font-serif-jp text-sm font-bold text-[var(--sumi)] group-hover:text-[var(--vermilion)] transition-colors">
+                              {track.domain}
+                            </span>
+                          </div>
+                          <span
+                            className={`font-mono-jp text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                              track.tier === 'Primary'
+                                ? 'bg-[var(--prussian)]/12 text-[var(--prussian)]'
+                                : 'bg-[var(--vermilion)]/12 text-[var(--vermilion)]'
+                            }`}
+                          >
+                            {track.tier}
+                          </span>
+                        </div>
+                        <div className="font-mono-jp text-[11px] font-semibold text-[var(--indigo)]">
+                          {track.label}
+                        </div>
+                        <p className="text-[11px] text-[var(--sumi-muted)] leading-snug mt-1">
+                          {track.summary}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

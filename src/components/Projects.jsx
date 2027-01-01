@@ -41,6 +41,117 @@ function ContributionRing({ percentage, isSolo }) {
   );
 }
 
+function ProjectTiltCard({ project, onSelectProject }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, x: 50, y: 50, hovering: false });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const ry = (px - 0.5) * 6; // subtle max ±3deg
+    const rx = (0.5 - py) * 6;
+    setTilt({
+      rx,
+      ry,
+      x: Math.round(px * 100),
+      y: Math.round(py * 100),
+      hovering: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0, x: 50, y: 50, hovering: false });
+  };
+
+  return (
+    <article
+      onClick={() => onSelectProject(project)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        '--sheen-x': `${tilt.x}%`,
+        '--sheen-y': `${tilt.y}%`,
+        transform: tilt.hovering
+          ? `perspective(900px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-4px)`
+          : 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+      }}
+      className="group h-full flex flex-col washi-sheet washi-card-tilt rounded-2xl overflow-hidden cursor-pointer"
+    >
+      {/* Subtle Paper Light Sheen */}
+      <div className="washi-card-sheen" aria-hidden="true" />
+
+      {/* Cover Image */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-[var(--washi-mid)]">
+        <img
+          src={project.coverImage}
+          alt={project.title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#081c31]/65 via-transparent to-transparent" />
+
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          <span
+            className={`px-2.5 py-1 rounded-md font-mono-jp text-[10px] font-bold uppercase tracking-wider ${
+              project.category === 'individual'
+                ? 'bg-[#0e2a47]/92 text-white'
+                : 'bg-[#d13b2e]/92 text-white'
+            }`}
+          >
+            {project.category === 'individual' ? 'Solo' : `Team • ${project.teamSize}`}
+          </span>
+          {project.status && (
+            <span className="px-2 py-1 rounded-md font-mono-jp text-[10px] font-bold bg-white/94 text-[#0e2a47]">
+              Prototype
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-serif-jp text-lg font-bold text-[var(--sumi)] group-hover:text-[var(--vermilion)] transition-colors leading-snug">
+            {project.title}
+          </h3>
+          <ContributionRing
+            percentage={project.contributionPercentage}
+            isSolo={project.category === 'individual'}
+          />
+        </div>
+
+        <p className="text-xs sm:text-sm text-[var(--sumi-muted)] mt-2.5 leading-relaxed line-clamp-2 flex-1">
+          {project.tagline}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-0.5 rounded-md text-[10px] font-mono-jp font-semibold bg-[var(--washi-mid)] text-[var(--prussian)]"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.technologies.length > 4 && (
+            <span className="px-1.5 py-0.5 text-[10px] font-mono-jp text-[var(--sumi-muted)]">
+              +{project.technologies.length - 4}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-4 pt-3.5 border-t border-[var(--paper-border)] flex items-center justify-between font-mono-jp text-xs">
+          <span className="font-bold text-[var(--vermilion)] group-hover:translate-x-1 transition-transform">
+            Open Details &rarr;
+          </span>
+          <span className="text-[11px] text-[var(--sumi-muted)]">
+            {project.galleryImages.length} {project.galleryImages.length === 1 ? 'screen' : 'screens'}
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Projects({
   onSelectProject,
   selectedSkillFilter,
@@ -154,79 +265,10 @@ export default function Projects({
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredProjects.map((project, idx) => (
               <ScrollReveal key={project.id} direction="up" delay={idx * 90}>
-                <article
-                  onClick={() => onSelectProject(project)}
-                  className="group h-full flex flex-col washi-sheet washi-sheet-interactive rounded-2xl overflow-hidden cursor-pointer"
-                >
-                  {/* Cover Image */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--washi-mid)]">
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#081c31]/65 via-transparent to-transparent" />
-
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                      <span
-                        className={`px-2.5 py-1 rounded-md font-mono-jp text-[10px] font-bold uppercase tracking-wider ${
-                          project.category === 'individual'
-                            ? 'bg-[#0e2a47]/92 text-white'
-                            : 'bg-[#d13b2e]/92 text-white'
-                        }`}
-                      >
-                        {project.category === 'individual' ? 'Solo' : `Team • ${project.teamSize}`}
-                      </span>
-                      {project.status && (
-                        <span className="px-2 py-1 rounded-md font-mono-jp text-[10px] font-bold bg-white/94 text-[#0e2a47]">
-                          Prototype
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Body */}
-                  <div className="p-5 flex flex-col flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-serif-jp text-lg font-bold text-[var(--sumi)] group-hover:text-[var(--vermilion)] transition-colors leading-snug">
-                        {project.title}
-                      </h3>
-                      <ContributionRing
-                        percentage={project.contributionPercentage}
-                        isSolo={project.category === 'individual'}
-                      />
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-[var(--sumi-muted)] mt-2.5 leading-relaxed line-clamp-2 flex-1">
-                      {project.tagline}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono-jp font-semibold bg-[var(--washi-mid)] text-[var(--prussian)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-mono-jp text-[var(--sumi-muted)]">
-                          +{project.technologies.length - 4}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-4 pt-3.5 border-t border-[var(--paper-border)] flex items-center justify-between font-mono-jp text-xs">
-                      <span className="font-bold text-[var(--vermilion)] group-hover:translate-x-1 transition-transform">
-                        Open Details &rarr;
-                      </span>
-                      <span className="text-[11px] text-[var(--sumi-muted)]">
-                        {project.galleryImages.length} {project.galleryImages.length === 1 ? 'screen' : 'screens'}
-                      </span>
-                    </div>
-                  </div>
-                </article>
+                <ProjectTiltCard
+                  project={project}
+                  onSelectProject={onSelectProject}
+                />
               </ScrollReveal>
             ))}
           </div>

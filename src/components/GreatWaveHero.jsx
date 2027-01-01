@@ -436,6 +436,14 @@ export default function GreatWaveHero({ isDarkMode }) {
                     className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-700 hover:scale-[1.07]"
                   />
                 </div>
+                {/* Traditional Vermilion Hanko Chop Seal */}
+                <span
+                  aria-hidden="true"
+                  title="Nicholas Kenji"
+                  className="hanko-seal absolute -bottom-1 right-2 w-10 h-10 rounded-lg text-xs select-none shadow-sm bg-[var(--washi-surface)]/95"
+                >
+                  NK
+                </span>
               </div>
             </div>
           </div>

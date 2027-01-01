@@ -10,6 +10,7 @@ import ProjectModal from './components/ProjectModal';
 import TerminalModal from './components/TerminalModal';
 import CvModal from './components/CvModal';
 import WashiAtmosphere from './components/WashiAtmosphere';
+import DepthIndicator from './components/DepthIndicator';
 import { isCvSubdomain } from './utils/cvHost';
 
 const cvSubdomainButtonClasses =
@@ -53,6 +54,9 @@ function App() {
         setIsDarkMode={setIsDarkMode}
         onOpenTerminal={() => setIsTerminalOpen(true)}
       />
+
+      {/* Minimal Ocean Depth Scroll Rail (Desktop) */}
+      <DepthIndicator isDarkMode={isDarkMode} />
 
       {/* Continuous Vertical 3D Paper-Cut World: Sky -> Great Wave -> Ocean Currents -> Deep Wave Footer */}
       <main className="relative z-10">

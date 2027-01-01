@@ -42,7 +42,7 @@ export default function Contact() {
       className="relative pt-24 sm:pt-28 pb-0 overflow-hidden z-10"
     >
       {copied && (
-        <div className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl washi-sheet bg-[#0e2a47] text-white font-mono-jp text-xs font-bold shadow-xl">
+        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 px-5 py-3 rounded-xl washi-sheet bg-[#0e2a47] text-white font-mono-jp text-xs font-bold shadow-xl">
           Email copied to clipboard!
         </div>
       )}
@@ -157,7 +157,7 @@ export default function Contact() {
           <svg
             viewBox="0 0 1440 380"
             preserveAspectRatio="xMidYMax slice"
-            className="w-full h-64 sm:h-80 lg:h-[370px] block"
+            className="w-full aspect-[1440/380] min-h-[140px] block"
           >
             {/* LAYER 1: Distant Origami Underwater Rock Cliffs */}
             <path

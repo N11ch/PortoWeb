@@ -226,27 +226,37 @@ export default function ProjectModal({ project, onClose }) {
         )}
 
         {/* Action Links */}
-        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[var(--paper-border)]">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="washi-btn px-6 py-3 rounded-xl bg-[var(--prussian)] text-[var(--washi-surface)] font-mono-jp text-xs font-bold uppercase tracking-wider"
-            >
-              Source Code &rarr;
-            </a>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--paper-border)]">
+          {!project.githubUrl && (!project.liveUrl || project.liveUrl.includes('example.com')) ? (
+            <span className="font-mono-jp text-xs text-[var(--sumi-muted)]">
+              Private academic build &bull; Code &amp; walkthrough available on request
+            </span>
+          ) : (
+            <span />
           )}
-          {project.liveUrl && !project.liveUrl.includes('example.com') && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="washi-btn px-6 py-3 rounded-xl bg-[var(--vermilion)] text-[#fbf7ee] font-mono-jp text-xs font-bold uppercase tracking-wider"
-            >
-              Live Demo &rarr;
-            </a>
-          )}
+
+          <div className="flex flex-wrap items-center gap-3 ml-auto">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="washi-btn px-6 py-3 rounded-xl bg-[var(--prussian)] text-[var(--washi-surface)] font-mono-jp text-xs font-bold uppercase tracking-wider"
+              >
+                Source Code &rarr;
+              </a>
+            )}
+            {project.liveUrl && !project.liveUrl.includes('example.com') && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="washi-btn px-6 py-3 rounded-xl bg-[var(--vermilion)] text-[#fbf7ee] font-mono-jp text-xs font-bold uppercase tracking-wider"
+              >
+                Live Demo &rarr;
+              </a>
+            )}
+          </div>
         </div>
       </div>
 

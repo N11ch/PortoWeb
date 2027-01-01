@@ -12,8 +12,8 @@ export const projectsData = [
     galleryImages: [
       "/images/projects/genshin/cover.png"
     ],
-    liveUrl: "https://example.com/genshin-import",
-    githubUrl: "https://github.com/nicholaskenji/genshin-import",
+    liveUrl: null,
+    githubUrl: null,
     featured: true,
     keyFeatures: [
       "Feature-First Flutter Client: 10+ functional screens (Splash, Onboarding, Login/Register with GitHub OAuth, Catalog Grid, Item Details Sheet, Cart, Checkout, History, Profile, Admin Panel).",
@@ -45,8 +45,8 @@ export const projectsData = [
       "/images/projects/lern/screenshot-3.png",
       "/images/projects/lern/screenshot-4.png"
     ],
-    liveUrl: "https://example.com/lern",
-    githubUrl: "https://github.com/nicholaskenji/lern",
+    liveUrl: null,
+    githubUrl: null,
     featured: true,
     keyFeatures: [
       "Feature-First Flutter Client: Clean mobile architecture covering auth, student, teacher, chat, and subscription features.",
@@ -109,10 +109,8 @@ export const projectsData = [
 export const skillsData = [
   // Frontend & Web (Primary)
   { category: "Frontend", name: "React", level: "Web UI" },
-  { category: "Frontend", name: "TypeScript", level: "Typed JS" },
   { category: "Frontend", name: "Tailwind CSS", level: "Styling" },
   { category: "Frontend", name: "HTML & CSS", level: "Web Core" },
-  { category: "Frontend", name: "JavaScript", level: "Web Scripting" },
 
   // Backend & Database (Primary)
   { category: "Backend & Database", name: "Node.js / Express", level: "REST API Backend" },
@@ -126,8 +124,11 @@ export const skillsData = [
   { category: "Mobile", name: "Kotlin", level: "Secondary • Android" },
 
   // Programming Languages
+  { category: "Languages", name: "TypeScript", level: "Typed JS" },
+  { category: "Languages", name: "JavaScript", level: "Web & Backend" },
   { category: "Languages", name: "C", level: "Core Fundamentals" },
 
   // AI & Developer Tools
+  { category: "AI & Tools", name: "GitHub", level: "Version Control & Collaboration" },
   { category: "AI & Tools", name: "Antigravity CLI", level: "AI Dev Workflow" }
 ];
