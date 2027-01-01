@@ -35,7 +35,7 @@ export const projectsData = [
     problemStatement: "Building a scalable learning platform requires modular mobile client architecture coupled with structured REST backend services and reliable database storage.",
     roleDescription: "Mobile Developer. Developed Flutter client screens across auth, student, teacher, and chat modules. Integrated AuthService, JWT AuthState, UserApiService, named routes, and core UI widgets.",
     teamSize: 4,
-    contributionPercentage: 45,
+    contributionPercentage: 20,
     technologies: ["Flutter", "NestJS", "TypeScript", "Prisma ORM", "PostgreSQL", "Supabase", "REST API", "Tailwind CSS"],
     coverImage: "/images/projects/lern/cover.png",
     galleryImages: [
